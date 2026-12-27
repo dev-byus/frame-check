@@ -17,6 +17,8 @@ pip install playwright && playwright install chromium
 python scripts/check_frames.py example/demo.html --save out
 ```
 
+Only check pages you trust, because the script opens them in a browser on your computer.
+
 Then ask Claude: "Make a 10 second animated explainer about ... and use frame-check."
 
 MIT license. Made by dev.byus.
