@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>frame-check demo</title>
+<style>
+  body { margin: 0; width: 1080px; height: 1920px; background: #fff; font-family: sans-serif; overflow: hidden; position: relative; }
+  div { position: absolute; }
+  #title { left: 80px; top: 200px; font-size: 110px; font-weight: 700; }
+  #card { left: 80px; width: 600px; height: 400px; background: #ddd; border: 4px solid #333; }
+  #tag { left: 560px; top: 640px; padding: 10px 30px; background: #333; color: #fff; font-size: 50px; transform: rotate(-6deg); }
+</style>
+<div id="title" data-check="title">Hello there</div>
+<div id="card" data-check="card"></div>
+<div id="tag" data-check="tag" data-allow="card">New</div>
+<script>
+  // The card flies in from below, goes a little too far and settles.
+  // At the top of its path it touches the title: this mistake is here on purpose.
+  window.duration = 3;
+  window.seek = t => {
+    const p = Math.min(1, t / 1.6);
+    const y = 700 + 1300 * (1 - p) ** 3 - 402 * Math.exp(-(((t - 1.333) / 0.05) ** 2));
+    card.style.top = y + 'px';
+    tag.style.opacity = t > 2 ? 1 : 0;
+  };
+  seek(0);
+</script>
